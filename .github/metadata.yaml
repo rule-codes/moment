@@ -1,0 +1,9 @@
+description: "Moment for Swift: second moment of area, moment of inertia and torque, as kinds of quantity."
+topics:
+  - primitives
+  - quantity
+  - physics
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
