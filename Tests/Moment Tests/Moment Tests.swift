@@ -23,14 +23,14 @@ extension `Moment Tests` {
 
     @Suite struct `Each moment is a product of its parts` {
         @Test func `Their dimensions balance`() {
-            #expect(Moment.Area.dimension == Area<Space.Physical>.dimension * Area<Space.Physical>.dimension)
-            #expect(Moment.Inertia.dimension == Mass.dimension * Area<Space.Physical>.dimension)
-            #expect(Moment.Force.dimension == Force.dimension * Measure<1, Space.Physical>.dimension)
+            #expect(Moment.Area.dimension == Space::Space.Area<Space.Physical>.dimension * Space::Space.Area<Space.Physical>.dimension)
+            #expect(Moment.Inertia.dimension == Mass.dimension * Space::Space.Area<Space.Physical>.dimension)
+            #expect(Moment.Force.dimension == Force.dimension * Space::Space.Measure<1, Space.Physical>.dimension)
         }
 
         @Test func `The products`() {
-            #expect(Area<Space.Physical>.amount(2.0) * Area<Space.Physical>.amount(3.0) == Moment.Area.amount(6.0))
-            #expect(Mass.kilograms(2.0) * Area<Space.Physical>.amount(3.0) == Moment.Inertia.amount(6.0))
+            #expect(Space::Space.Area<Space.Physical>.amount(2.0) * Space::Space.Area<Space.Physical>.amount(3.0) == Moment.Area.amount(6.0))
+            #expect(Mass.kilograms(2.0) * Space::Space.Area<Space.Physical>.amount(3.0) == Moment.Inertia.amount(6.0))
             #expect(Force.newtons(2.0) * Space.Physical.metres(3.0) == Moment.Force.amount(6.0))
         }
     }
