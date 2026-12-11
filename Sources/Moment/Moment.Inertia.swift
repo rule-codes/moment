@@ -1,5 +1,4 @@
 extension Moment {
-    /// The moment of inertia: how a body resists turning, stored in kilogram square metres.
     public enum Inertia {}
 }
 
@@ -8,6 +7,5 @@ extension Moment.Inertia: Quantity.Kind {
 }
 
 extension Moment.Inertia {
-    /// An amount of this kind, its scalar in kilogram square metres.
     public typealias Value<Scalar> = Tagged<Moment.Inertia, Scalar>
 }
