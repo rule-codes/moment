@@ -22,10 +22,10 @@ extension `Moment Tests` {
     }
 
     @Suite struct `Each moment is a product of its parts` {
-        @Test func `Their dimensions balance`() {
-            #expect(Moment.Area.dimension == Space::Space.Area<Space.Physical>.dimension * Space::Space.Area<Space.Physical>.dimension)
-            #expect(Moment.Inertia.dimension == Mass.dimension * Space::Space.Area<Space.Physical>.dimension)
-            #expect(Moment.Force.dimension == Force.dimension * Space::Space.Measure<1, Space.Physical>.dimension)
+        @Test func `Their dimensions balance`() throws {
+            #expect(try Moment.Area.dimension == Space::Space.Area<Space.Physical>.dimension * Space::Space.Area<Space.Physical>.dimension)
+            #expect(try Moment.Inertia.dimension == Mass.dimension * Space::Space.Area<Space.Physical>.dimension)
+            #expect(try Moment.Force.dimension == Force.dimension * Space::Space.Measure<1, Space.Physical>.dimension)
         }
 
         @Test func `The products`() {
